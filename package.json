@@ -1,0 +1,53 @@
+{
+  "name": "korean-youtube-data",
+  "version": "1.0.0",
+  "description": "유튜브 영상·채널·검색·댓글·자막·썸네일 정보를 조회하는 Node.js 라이브러리(비공식) | Unofficial YouTube video, channel, search, comment, subtitle and thumbnail data client.",
+  "keywords": [
+    "korean",
+    "korea",
+    "youtube",
+    "youtube-data",
+    "youtube-comments",
+    "유튜브",
+    "유튜브조회",
+    "유튜브댓글",
+    "유튜브자막",
+    "유튜브채널",
+    "영상정보",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/youtube_search?utm_source=npm&utm_medium=lib&utm_campaign=korean-youtube-data",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-youtube-data.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-youtube-data/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}
