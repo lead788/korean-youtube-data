@@ -1,6 +1,6 @@
 {
   "name": "korean-youtube-data",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "유튜브 영상·채널·검색·댓글·자막·썸네일 정보를 조회하는 Node.js 라이브러리(비공식) | Unofficial YouTube video, channel, search, comment, subtitle and thumbnail data client.",
   "keywords": [
     "korean",
