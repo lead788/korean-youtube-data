@@ -103,6 +103,9 @@ console.log(result);
 | `getYoutubeComments()` | 유튜브 댓글 조회 | 30P |
 | `getYoutubeSubtitle()` | 유튜브 자막 다운로드 | 30P |
 | `getYoutubeThumbnail()` | 유튜브 썸네일 다운로드 | 20P |
+| `listYoutubeSubtitles()` | 자막 목록 조회 | 20P |
+| `getYoutubePlaylist()` | 재생목록 조회 | 20P |
+| `searchYoutubeHashtag()` | 해시태그 영상 조회 | 20P |
 
 요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. 자세한 단가와 규칙은 개발가이드를 확인하세요.
 
@@ -155,6 +158,26 @@ console.log(result);
 | 파라미터 | 타입 | 필수 | 설명 |
 | --- | --- | --- | --- |
 | `url` | string | 선택 | 영상 주소(`watch?v=`·`youtu.be/`·`/shorts/`·`/live/`·`/embed/`) 또는 11자리 영상 ID입니다. 예: `https://www.youtube.com/watch?v=dQw4w9WgXcQ`, `dQw4w9WgXcQ` |
+
+### `listYoutubeSubtitles(input, options?)` — 자막 목록 조회
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `url` | string | 선택 | 영상 주소(`watch?v=`·`youtu.be/`·`/shorts/`·`/live/`·`/embed/`) 또는 11자리 영상 ID입니다. 예: `https://youtu.be/dQw4w9WgXcQ` |
+
+### `getYoutubePlaylist(input, options?)` — 재생목록 조회
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `url` | string | 선택 | 재생목록 주소(`playlist?list=…`), `list=`가 붙은 영상 재생 주소, 재생목록 ID 중 하나입니다. 재생목록 ID는 `PL`·`UU`·`LL`·`FL`·`OL`·`RD`·`OLAK5uy_`로 시작합니다. `list=`가 없는 영상 주소는 받지 않습니다. 예: `https://www.youtube.com/playlist?list=PLRqwX-V7Uu6ZiZxtDDRCi6uhfTH4FilpH` |
+| `count` | integer | 선택 | 받을 영상 수입니다. 1~200 사이 정수이며 기본 50입니다. 범위를 벗어나면 입력 오류입니다. |
+
+### `searchYoutubeHashtag(input, options?)` — 해시태그 영상 조회
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `hashtag` | string | 선택 | 해시태그입니다. 앞의 `#`은 붙여도 되고 빼도 됩니다. `#`을 뺀 뒤 한글·영문·숫자·밑줄(`_`)만 1~100자여야 하며 공백과 기호는 쓸 수 없습니다. 예: `kpop`, `#여행브이로그` |
+| `count` | integer | 선택 | 받을 영상 수입니다. 1~100 사이 정수이며 기본 30입니다. 범위를 벗어나면 입력 오류입니다. |
 
 ## 옵션
 

@@ -90,6 +90,42 @@ test("getYoutubeThumbnail 은(는) 인증 헤더와 경로로 호출한다", asy
 	} finally { s.server.close(); }
 });
 
+test("listYoutubeSubtitles 은(는) 인증 헤더와 경로로 호출한다", async function () {
+	const s = await serve(function (req, res) { ok(res); });
+	try {
+		const result = await lib.listYoutubeSubtitles({}, { apiKey: "KEY", baseUrl: s.base });
+		assert.strictEqual(result.api.success, true);
+		assert.strictEqual(s.seen[0].method, "POST");
+		assert.strictEqual(s.seen[0].url, "/rest/youtube_subtitle_list");
+		assert.strictEqual(s.seen[0].auth, "Bearer KEY");
+		assert.deepStrictEqual(s.seen[0].body, {});
+	} finally { s.server.close(); }
+});
+
+test("getYoutubePlaylist 은(는) 인증 헤더와 경로로 호출한다", async function () {
+	const s = await serve(function (req, res) { ok(res); });
+	try {
+		const result = await lib.getYoutubePlaylist({}, { apiKey: "KEY", baseUrl: s.base });
+		assert.strictEqual(result.api.success, true);
+		assert.strictEqual(s.seen[0].method, "POST");
+		assert.strictEqual(s.seen[0].url, "/rest/youtube_playlist");
+		assert.strictEqual(s.seen[0].auth, "Bearer KEY");
+		assert.deepStrictEqual(s.seen[0].body, {});
+	} finally { s.server.close(); }
+});
+
+test("searchYoutubeHashtag 은(는) 인증 헤더와 경로로 호출한다", async function () {
+	const s = await serve(function (req, res) { ok(res); });
+	try {
+		const result = await lib.searchYoutubeHashtag({}, { apiKey: "KEY", baseUrl: s.base });
+		assert.strictEqual(result.api.success, true);
+		assert.strictEqual(s.seen[0].method, "POST");
+		assert.strictEqual(s.seen[0].url, "/rest/youtube_hashtag");
+		assert.strictEqual(s.seen[0].auth, "Bearer KEY");
+		assert.deepStrictEqual(s.seen[0].body, {});
+	} finally { s.server.close(); }
+});
+
 test("test 옵션은 /test 경로를 호출한다", async function () {
 	const s = await serve(function (req, res) { ok(res); });
 	try {

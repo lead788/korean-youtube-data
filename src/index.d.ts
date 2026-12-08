@@ -89,6 +89,31 @@ export interface GetYoutubeThumbnailInput {
 /** 유튜브 썸네일 다운로드 */
 export function getYoutubeThumbnail(input: GetYoutubeThumbnailInput, options?: ApickOptions): Promise<ApickResponse>;
 
+export interface ListYoutubeSubtitlesInput {
+	/** 영상 주소(`watch?v=`·`youtu.be/`·`/shorts/`·`/live/`·`/embed/`) 또는 11자리 영상 ID입니다. 예: `https://youtu.be/dQw4w9WgXcQ` */
+	url?: string;
+}
+/** 자막 목록 조회 */
+export function listYoutubeSubtitles(input: ListYoutubeSubtitlesInput, options?: ApickOptions): Promise<ApickResponse>;
+
+export interface GetYoutubePlaylistInput {
+	/** 재생목록 주소(`playlist?list=…`), `list=`가 붙은 영상 재생 주소, 재생목록 ID 중 하나입니다. 재생목록 ID는 `PL`·`UU`·`LL`·`FL`·`OL`·`RD`·`OLAK5uy_`로 시작합니다. `list=`가 없는 영상 주소는 받지 않습니다. 예: `https://www.youtube.com/playlist?list=PLRqwX-V7Uu6ZiZxtDDRCi6uhfTH4FilpH` */
+	url?: string;
+	/** 받을 영상 수입니다. 1~200 사이 정수이며 기본 50입니다. 범위를 벗어나면 입력 오류입니다. */
+	count?: number;
+}
+/** 재생목록 조회 */
+export function getYoutubePlaylist(input: GetYoutubePlaylistInput, options?: ApickOptions): Promise<ApickResponse>;
+
+export interface SearchYoutubeHashtagInput {
+	/** 해시태그입니다. 앞의 `#`은 붙여도 되고 빼도 됩니다. `#`을 뺀 뒤 한글·영문·숫자·밑줄(`_`)만 1~100자여야 하며 공백과 기호는 쓸 수 없습니다. 예: `kpop`, `#여행브이로그` */
+	hashtag?: string;
+	/** 받을 영상 수입니다. 1~100 사이 정수이며 기본 30입니다. 범위를 벗어나면 입력 오류입니다. */
+	count?: number;
+}
+/** 해시태그 영상 조회 */
+export function searchYoutubeHashtag(input: SearchYoutubeHashtagInput, options?: ApickOptions): Promise<ApickResponse>;
+
 export interface ApickClient {
 	searchYoutube(input: SearchYoutubeInput, options?: ApickOptions): Promise<ApickResponse>;
 	getYoutubeChannel(input: GetYoutubeChannelInput, options?: ApickOptions): Promise<ApickResponse>;
@@ -96,6 +121,9 @@ export interface ApickClient {
 	getYoutubeComments(input: GetYoutubeCommentsInput, options?: ApickOptions): Promise<ApickResponse>;
 	getYoutubeSubtitle(input: GetYoutubeSubtitleInput, options?: ApickOptions): Promise<ApickResponse>;
 	getYoutubeThumbnail(input: GetYoutubeThumbnailInput, options?: ApickOptions): Promise<ApickResponse>;
+	listYoutubeSubtitles(input: ListYoutubeSubtitlesInput, options?: ApickOptions): Promise<ApickResponse>;
+	getYoutubePlaylist(input: GetYoutubePlaylistInput, options?: ApickOptions): Promise<ApickResponse>;
+	searchYoutubeHashtag(input: SearchYoutubeHashtagInput, options?: ApickOptions): Promise<ApickResponse>;
 }
 export function createClient(defaults?: ApickOptions): ApickClient;
 declare const main: typeof searchYoutube;
